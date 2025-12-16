@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1a4d4d">
+    <title>HAI BỘT EATERY & HOMESTAY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="restaurant-name">HAI BỘT</h1>
+            <p class="restaurant-subtitle">EATERY & HOMESTAY</p>
+            <p class="breakfast-hours">Breakfast Hours: 7:00 – 10:30 AM<br>Thời gian phục vụ bữa sáng: 7:00 – 10:30</p>
+        </header>
+
+        <!-- 테이블 관리 & 선택한 메뉴 표시 영역 -->
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="cart-header">
+                <div class="cart-header-left">
+                    <h3>선택한 메뉴</h3>
+                    <div class="table-input-group">
+                        <label for="tableNumber">테이블 번호</label>
+                        <input type="text" id="tableNumber" placeholder="예: T1 / 3" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="cart-header-actions">
+                    <button class="clear-cart-btn" id="clearCartBtn">전체 삭제</button>
+                    <button class="save-cart-btn" id="saveCartBtn">테이블 저장</button>
+                    <button class="share-cart-btn" id="shareCartBtn">공유/복사</button>
+                </div>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <div class="cart-total-left">
+                    <span>총 가격</span>
+                    <span class="total-price" id="totalPrice">0Đ</span>
+                </div>
+                <div class="saved-table" id="savedTableLabel" style="display:none;"></div>
+            </div>
+        </div>
+
+        <nav class="category-nav">
+            <button class="category-btn active" data-category="all">전체</button>
+            <button class="category-btn" data-category="signature">시그니처</button>
+            <button class="category-btn" data-category="breakfast">브렉퍼스트</button>
+            <button class="category-btn" data-category="noodles">국수 & 수프</button>
+            <button class="category-btn" data-category="salad">샐러드</button>
+            <button class="category-btn" data-category="soup">수프 & 채소</button>
+            <button class="category-btn" data-category="seafood">해산물</button>
+            <button class="category-btn" data-category="oneplate">원 플레이트</button>
+            <button class="category-btn" data-category="steak">스테이크</button>
+            <button class="category-btn" data-category="drinks">음료</button>
+            <button class="category-btn" data-category="dessert">디저트</button>
+        </nav>
+
+        <main class="menu-section">
+            <!-- 시그니처 메뉴 -->
+            <section class="menu-category" data-category="signature">
+                <h2 class="section-title">SIGNATURE</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>BỘT CHIÊN TRUYỀN THỐNG</h3>
+                            <p class="menu-desc">VIETNAMESE STIR FRIED RICE FLOUR CAKE WITH EGGS & SECRET SOY SAUCE</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>BỘT CHIÊN TÔM</h3>
+                            <p class="menu-desc">VIETNAMESE STIR FRIED RICE FLOUR CAKE WITH SHRIMP, EGGS & SECRET SOY SAUCE</p>
+                            <p class="menu-price">115.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>BỘT CHIÊN HÀU</h3>
+                            <p class="menu-desc">VIETNAMESE STIR FRIED RICE FLOUR CAKE WITH EGGS, OYSTERS & SECRET SOY SAUCE</p>
+                            <p class="menu-price">115.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 브렉퍼스트 -->
+            <section class="menu-category" data-category="breakfast">
+                <h2 class="section-title">BREAKFAST</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>BỘT CHIÊN TRUYỀN THỐNG</h3>
+                            <p class="menu-desc">VIETNAMESE STIR FRIED RICE FLOUR CAKE WITH EGGS & SECRET SOY SAUCE</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>BÚN HẢI SẢN</h3>
+                            <p class="menu-desc">SEAFOOD NOODLES SOUP / RICE NOODLES, SQUID, SHRIMP, PORK BALL, LIGHT SPICY & SOUR SOUP</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>TRỨNG OPLA, XÀ LÁCH, XÚC XÍCH VÀ BÁNH MÌ</h3>
+                            <p class="menu-desc">ENGLISH BREAKFAST: SUNNY SIDE UP, SALAD, SAUSAGE WITH BREAD</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ CHẢO</h3>
+                            <p class="menu-desc">VIETNAMESE PAN BREAD / MINCE MEAT BALL, EGG, SAUSAGE, TOMATO SAUCE WITH BREAD</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">5</div>
+                        <div class="menu-content">
+                            <h3>CÁ MÒI SỐT CÀ</h3>
+                            <p class="menu-desc">SARDINES TOMATO SAUCE & SUNNY SIDE UP WITH BREAD</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">6</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ SANDWICH PHÔ MAI GIĂM BÔNG</h3>
+                            <p class="menu-desc">HAM CHEESE SANDWICH</p>
+                            <p class="menu-price">75.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">7</div>
+                        <div class="menu-content">
+                            <h3>BỮA SÁNG DINH DƯỠNG</h3>
+                            <p class="menu-desc">THE HEALTHY BREAKFAST: SANDWICH, CEREAL, JAM, WATERMELON & FRESH MILK</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">8</div>
+                        <div class="menu-content">
+                            <h3>MÌ BÒ KHO</h3>
+                            <p class="menu-desc">BRAISED BEEF NOODLES - BRAISED BEEF, NOODLES & SOUP</p>
+                            <p class="menu-price">105.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 국수 & 수프 -->
+            <section class="menu-category" data-category="noodles">
+                <h2 class="section-title">NOODLES & SOUP</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>SỦI CẢO TÔM THỊT</h3>
+                            <p class="menu-desc">SHRIMP & PORK DUMPLING / BOK CHOY, SESAME OIL, AND SESAME SEEDS</p>
+                            <p class="menu-price">125.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>BÚN CHẢ GIÒ</h3>
+                            <p class="menu-desc">VIETNAMESE SPRING ROLL NOODLES / RICE NOODLES, VEGETABLE, SPRING ROLL, RICE PAPER WITH SWEET SOUR FISH SAUCE</p>
+                            <p class="menu-price">105.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>BÚN HẢI SẢN</h3>
+                            <p class="menu-desc">SEAFOOD NOODLES SOUP / RICE NOODLES, SQUID, SHRIMP, PORK BALL, LIGHT SPICY & SOUR SOUP</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ BÒ KHO</h3>
+                            <p class="menu-desc">BRAISED BEEF, BREAD & SOUP</p>
+                            <p class="menu-price">105.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">5</div>
+                        <div class="menu-content">
+                            <h3>HỦ TIẾU BÒ KHO</h3>
+                            <p class="menu-desc">BRAISED BEEF NOODLES / BRAISED BEEF, RICE NOODLES "HU TIEU" & SOUP</p>
+                            <p class="menu-price">105.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">6</div>
+                        <div class="menu-content">
+                            <h3>MÌ BÒ KHO</h3>
+                            <p class="menu-desc">BRAISED BEEF NOODLES / BRAISED BEEF, INSTANT NOODLES & SOUP</p>
+                            <p class="menu-price">105.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 샐러드 -->
+            <section class="menu-category" data-category="salad">
+                <h2 class="section-title">SALAD</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>SALAD TÔM NGŨ CỐC</h3>
+                            <p class="menu-desc">SHRIMP SALAD WITH PARMESAN CHEESE & CEREALS</p>
+                            <p class="menu-price">165.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>SALAD RONG BIỂN GÀ</h3>
+                            <p class="menu-desc">FILLET CHICKEN SEAWEED SALAD</p>
+                            <p class="menu-price">155.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 수프 & 채소 -->
+            <section class="menu-category" data-category="soup">
+                <h2 class="section-title">SOUP & VEGIE</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>CANH CẢI THÌA</h3>
+                            <p class="menu-desc">BOK CHOY SOUP WITH MINCE PORK</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>CANH RONG BIỂN</h3>
+                            <p class="menu-desc">SEAWEED SOUP WITH MINCE PORK</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>RAU MUỐNG XÀO TỎI</h3>
+                            <p class="menu-desc">STIR FRIED MORNING GLORY WITH GARLIC</p>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>BÔNG CẢI XÀO THẬP CẨM</h3>
+                            <p class="menu-desc">STIR FRIED VEGETABLE BROCCOLI, CARROT, MUSHROOM, ONION</p>
+                            <p class="menu-price">115.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 해산물 -->
+            <section class="menu-category" data-category="seafood">
+                <h2 class="section-title">SEAFOOD</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>HẬU PHÔ MAI (5 CON)</h3>
+                            <p class="menu-desc">CHEESE OYSTER (5 pcs) / 50.000Đ per piece</p>
+                            <p class="menu-price">215.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>MỰC HẤP NƯỚC MẮM GỪNG</h3>
+                            <p class="menu-desc">STEAMED SQUID WITH GINGER FISH SAUCE</p>
+                            <p class="menu-price">390.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>VẸM XANH HẤP THÁI KEM</h3>
+                            <p class="menu-desc">STEAMED MUSSELS SWEET & SOUR CREAM</p>
+                            <p class="menu-price">425.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>TÔM ĐẠI DƯƠNG SỐT BƠ TỎI PHÔ MAI</h3>
+                            <p class="menu-desc">OCEAN PRAWN GARLIC BUTTER WITH CHEESE SAUCE</p>
+                            <p class="menu-price">650.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 원 플레이트 밀 -->
+            <section class="menu-category" data-category="oneplate">
+                <h2 class="section-title">ONE PLATE MEAL</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ VIỆT NAM</h3>
+                            <p class="menu-desc">VIETNAMESE MEAT BREAD</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>CƠM XÀO BÒ</h3>
+                            <p class="menu-desc">STIR FRIED RICE WITH BEEF</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>MÌ XÀO BÒ</h3>
+                            <p class="menu-desc">STIR FRIED NOODLES WITH BEEF</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>NUI XÀO BÒ</h3>
+                            <p class="menu-desc">STIR FRIED MACARONI WITH BEEF</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">5</div>
+                        <div class="menu-content">
+                            <h3>CƠM GÀ SỐT MẮM TỎI</h3>
+                            <p class="menu-desc">STEAMED RICE CHICKEN WITH GARLIC FISH SAUCE</p>
+                            <p class="menu-price">95.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">6</div>
+                        <div class="menu-content">
+                            <h3>MÌ XÀO HẢI SẢN</h3>
+                            <p class="menu-desc">STIR FRIED NOODLES WITH SHRIMP & SQUID</p>
+                            <p class="menu-price">165.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">7</div>
+                        <div class="menu-content">
+                            <h3>CƠM CHIÊN THƯỢNG HẠNG</h3>
+                            <p class="menu-desc">PREMIUM FRIED RICE WITH SHRIMP, CRAB IN EGG</p>
+                            <p class="menu-price">165.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">8</div>
+                        <div class="menu-content">
+                            <h3>BÒ SỐT TIÊU VÀ BÁNH MÌ</h3>
+                            <p class="menu-desc">BEEF ON PAN VIETNAMESE, PEPPER SAUCE & BREAD</p>
+                            <p class="menu-price">85.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">9</div>
+                        <div class="menu-content">
+                            <h3>CƠM TRẮNG</h3>
+                            <p class="menu-desc">EXTRA STEAM RICE</p>
+                            <p class="menu-price">20.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">10</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ</h3>
+                            <p class="menu-desc">EXTRA BREAD</p>
+                            <p class="menu-price">8.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 스테이크 -->
+            <section class="menu-category" data-category="steak">
+                <h2 class="section-title">STEAK</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">1</div>
+                        <div class="menu-content">
+                            <h3>BÒ THƯỢNG HẠNG 200G</h3>
+                            <p class="menu-desc">PREMIUM BEEF STEAK WITH FANCIFUL BUTTER (SALAD, GARLIC BUTTER BREAD, PEPPER SAUCE & MAC CHEESE)</p>
+                            <p class="menu-price">450.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">2</div>
+                        <div class="menu-content">
+                            <h3>BÒ THƯỢNG HẠNG 400G</h3>
+                            <p class="menu-desc">PREMIUM BEEF STEAK WITH FANCIFUL BUTTER (SALAD, GARLIC BUTTER BREAD, PEPPER SAUCE & MAC CHEESE)</p>
+                            <p class="menu-price">810.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="subsection-title">SIDEDISH</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-number">3</div>
+                        <div class="menu-content">
+                            <h3>BÁNH MÌ BƠ TỎI</h3>
+                            <p class="menu-desc">GARLIC BUTTER BREAD</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">4</div>
+                        <div class="menu-content">
+                            <h3>NUI PHÔ MAI</h3>
+                            <p class="menu-desc">MAC & CHEESE</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-number">5</div>
+                        <div class="menu-content">
+                            <h3>KHOAI TÂY CHIÊN</h3>
+                            <p class="menu-desc">FRENCH FRIED</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 음료 -->
+            <section class="menu-category" data-category="drinks">
+                <h2 class="section-title">SIGNATURE DRINKS</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>HERBAL TEA</h3>
+                            <p class="menu-desc">NƯỚC SÂM</p>
+                            <p class="menu-price">30.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>KUMQUAT JUICE</h3>
+                            <p class="menu-desc">TẮC XÍ MUỘI</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">COFFEE</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>ICED COFFEE</h3>
+                            <p class="menu-desc">CÀ PHÊ ĐÁ</p>
+                            <p class="menu-price">30.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>HOT COFFEE</h3>
+                            <p class="menu-desc">CÀ PHÊ NÓNG</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>ICED/HOT MILK COFFEE</h3>
+                            <p class="menu-desc">CÀ PHÊ SỮA ĐÁ/NÓNG</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>ICED/HOT WHITE COFFEE</h3>
+                            <p class="menu-desc">BẠC XĨU ĐÁ/NÓNG</p>
+                            <p class="menu-price">40.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">FRUIT JUICE</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>WATERMELON JUICE</h3>
+                            <p class="menu-desc">NƯỚC ÉP DƯA HẤU</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>ORANGE JUICE</h3>
+                            <p class="menu-desc">NƯỚC ÉP CAM</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>PINEAPPLE JUICE</h3>
+                            <p class="menu-desc">NƯỚC ÉP THƠM</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>PASSION FRUIT JUICE</h3>
+                            <p class="menu-desc">NƯỚC ÉP CHANH DÂY</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>CARROT JUICE</h3>
+                            <p class="menu-desc">NƯỚC ÉP CÀ RỐT</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>COCONUT JUICE</h3>
+                            <p class="menu-desc">NƯỚC DỪA TƯƠI</p>
+                            <p class="menu-price">45.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>MIXED 2 JUICES</h3>
+                            <p class="menu-desc">NƯỚC ÉP MIX 2 LOẠI TRÁI CÂY</p>
+                            <p class="menu-price">55.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">SOFT DRINK</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>COKE/COKE ZERO</h3>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>PEPSI</h3>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>SPRITE</h3>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">WATER</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>MINERAL WATER</h3>
+                            <p class="menu-desc">NƯỚC KHOÁNG</p>
+                            <p class="menu-price">35.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">ALCOHOLIC DRINKS</h2>
+                <h3 class="subsection-title">BEER</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>BIVINA</h3>
+                            <p class="menu-price">30.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>SAPPORO</h3>
+                            <p class="menu-price">55.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>BLANC 1664</h3>
+                            <p class="menu-price">55.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>HN AUTUMN</h3>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>PILSNER</h3>
+                            <p class="menu-price">65.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">SOJU</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>SOJU CHAMISUL</h3>
+                            <p class="menu-desc">RƯỢU SOJU CHAMISUL</p>
+                            <p class="menu-price">125.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 디저트 -->
+            <section class="menu-category" data-category="dessert">
+                <h2 class="section-title">DESSERT</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <h3>FLAN CAKE</h3>
+                            <p class="menu-desc">BÁNH FLAN</p>
+                            <p class="menu-price">20.000Đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DELIVERY: fb.me/HaiBotEatery</p>
+            <p>HOTLINE: 0909.109.389</p>
+            <p>REVIEW US ON TRIPADVISOR</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
